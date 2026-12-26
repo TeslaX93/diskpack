@@ -4,9 +4,15 @@ A small Windows program that takes a folder full of files and copies them into
 `disk1`, `disk2`, … so that each folder fits on the chosen medium and as few
 media as possible are used. Nothing is compressed or split.
 
-One 35 KB EXE, no installer, no extra DLLs. Written in plain C and WinAPI,
-targeting everything from Windows 95 to Windows 11. So far it has been tested
-on Windows 11 only, including the ANSI code path used on Windows 95/98/Me.
+A single small EXE, no installer, no extra DLLs. Written in plain C and WinAPI.
+
+| File | For |
+| --- | --- |
+| `DiskPack.exe` | 32-bit, built for Windows 95 / NT 4.0 and later; also runs on 64-bit Windows |
+| `DiskPack64.exe` | 64-bit, built for Windows XP x64 and later |
+
+So far both have been tested on Windows 11 only, including the ANSI code path
+used on Windows 95/98/Me.
 
 ## How to use it
 
@@ -36,8 +42,9 @@ Otherwise it keeps looking for a better arrangement for up to about 10 seconds.
 
 ## Building
 
-Run `build.bat`. It needs Visual Studio 2017 or later with C++ x86 support.
-`patch40.ps1` then sets the subsystem version to 4.0, which Windows 95 requires
+Run `build.bat`. It needs Visual Studio 2017 or later with C++ x86/x64
+support and builds both versions. `patch40.ps1` sets the subsystem version of the
+32-bit one to 4.0, which Windows 95 requires
 and current linkers refuse to write.
 
 `DiskPack.exe /ansi` forces the Windows 95/98/Me code path, for testing.
