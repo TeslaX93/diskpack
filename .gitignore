@@ -1,0 +1,6 @@
+obj/
+*.obj
+*.res
+*.exe
+*.pdb
+*.ilk

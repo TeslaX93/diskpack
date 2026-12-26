@@ -1,0 +1,14 @@
+#define IDD_MAIN     100
+#define IDI_APP      1
+#define IDC_SRC      1001
+#define IDC_SRCB     1002
+#define IDC_DST      1003
+#define IDC_DSTB     1004
+#define IDC_MEDIUM   1005
+#define IDC_CUSTOM   1006
+#define IDC_UNIT     1007
+#define IDC_INFO     1008
+#define IDC_RECURSE  1009
+#define IDC_REPORT   1010
+#define IDC_PROGRESS 1011
+#define IDC_STATUS   1012

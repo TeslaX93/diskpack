@@ -1,0 +1,51 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+
+IDI_APP ICON "diskpack.ico"
+1 24 "diskpack.manifest"
+
+IDD_MAIN DIALOG 0, 0, 290, 208
+STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+CAPTION "DiskPack - fit files onto disks"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT         "&Source folder:", -1, 8, 8, 200, 8
+    EDITTEXT      IDC_SRC, 8, 18, 214, 13, ES_AUTOHSCROLL
+    PUSHBUTTON    "&Browse...", IDC_SRCB, 227, 17, 55, 14
+    LTEXT         "&Destination folder (disk1, disk2... will be created here):", -1, 8, 37, 214, 8
+    EDITTEXT      IDC_DST, 8, 47, 214, 13, ES_AUTOHSCROLL
+    PUSHBUTTON    "B&rowse...", IDC_DSTB, 227, 46, 55, 14
+    LTEXT         "&Medium:", -1, 8, 66, 130, 8
+    COMBOBOX      IDC_MEDIUM, 8, 76, 160, 200, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT         "C&ustom size:", -1, 178, 66, 100, 8
+    EDITTEXT      IDC_CUSTOM, 178, 76, 58, 13, ES_AUTOHSCROLL | ES_NUMBER
+    COMBOBOX      IDC_UNIT, 241, 76, 41, 80, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT         "", IDC_INFO, 8, 94, 274, 8
+    AUTOCHECKBOX  "&Include subfolders", IDC_RECURSE, 8, 110, 270, 10
+    AUTOCHECKBOX  "Create a repor&t (report.txt) with a file list and summary", IDC_REPORT, 8, 124, 270, 10
+    CONTROL       "", IDC_PROGRESS, PROGRESS_CLASS, WS_BORDER, 8, 144, 274, 11
+    LTEXT         "", IDC_STATUS, 8, 160, 274, 16, SS_NOPREFIX
+    DEFPUSHBUTTON "St&art", IDOK, 162, 186, 58, 14
+    PUSHBUTTON    "Close", IDCANCEL, 224, 186, 58, 14
+END
+
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904E4"
+        BEGIN
+            VALUE "FileDescription", "DiskPack - fit files onto disks"
+            VALUE "FileVersion", "1.0"
+            VALUE "ProductName", "DiskPack"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1252
+    END
+END
