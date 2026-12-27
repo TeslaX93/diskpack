@@ -48,3 +48,7 @@ support and builds both versions. `patch40.ps1` sets the subsystem version of th
 and current linkers refuse to write.
 
 `DiskPack.exe /ansi` forces the Windows 95/98/Me code path, for testing.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
